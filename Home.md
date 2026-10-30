@@ -17,6 +17,7 @@ sem instalar nada e sem custo de licença.
 | [Arquitetura](Arquitetura) | Diagramas C4 (níveis 1 a 3) e camadas do código |
 | [Deploy](Deploy) | Como subir a infraestrutura (Terraform) e como o pipeline publica |
 | [Testes e Qualidade](Testes-e-Qualidade) | Como rodar os testes, cobertura mínima e SonarCloud |
+| [Prova de autoria](Prova-de-Autoria) | As 25 perguntas do guia, com resposta curta e o arquivo para mostrar |
 | [Decisões](Decisoes) | ADR-001 PHP→Next.js, ADR-002 Azure Container Apps, ADR-003 imagens no Blob |
 
 ## Links
