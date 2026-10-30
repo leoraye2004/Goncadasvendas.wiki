@@ -26,8 +26,9 @@ sem instalar nada e sem custo de licença.
 | UC01 cadastro, UC02 login | Pronto |
 | UC03 produtos (admin, várias imagens no Blob) | Pronto (#10) |
 | UC04 catálogo com filtro por categoria | Pronto (#11) |
-| UC05 carrinho persistido | Em revisão (#12) |
-| UC06 pedido, UC07 favoritos, UC08 endereços | A fazer (#13, #14, #15) |
+| UC05 carrinho persistido | Pronto (#12) |
+| UC08 endereços (com busca de CEP) | Em revisão (#13) |
+| UC06 pedido, UC07 favoritos | A fazer (#14, #15) |
 | UC09 usuários, UC10 pedidos (admin) | A fazer (#16, #17) |
 
 ## Links

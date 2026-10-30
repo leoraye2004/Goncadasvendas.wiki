@@ -25,7 +25,7 @@ Base: https://github.com/leoraye2004/Goncadasvendas/blob/main/
 | --- | --- | --- |
 | 7 | User, Product, ProductImage, CartItem, Favorite, Address, Order, OrderItem. User 1:N com carrinho, favoritos, endereços e pedidos; Order 1:N com OrderItem. | `prisma/schema.prisma`, [Arquitetura](Arquitetura) (ER) |
 | 8 | Só existe a `init`: cria todas as tabelas, enums (`Role`, `OrderStatus`) e as chaves únicas (e-mail, CPF). | `prisma/migrations/*_init/migration.sql` |
-| 9 | O `userId` vem da sessão no servidor (`currentActor`), nunca do corpo da requisição. No carrinho, o `cart-service` passa `actor.id` ao repository e **todo** acesso filtra por ele: `updateMany`/`deleteMany` com `{ id, userId }` devolvem 0 quando o item é de outra pessoa, e o service responde 404. Favoritos e pedidos (#14, #15) seguirão o mesmo padrão. | `services/cart-service.ts`, `repositories/cart-repository.ts`, `tests/services/cart-service.test.ts` |
+| 9 | O `userId` vem da sessão no servidor (`currentActor`), nunca do corpo da requisição. No carrinho e nos endereços, o `cart-service`/`address-service` passa `actor.id` ao repository e **todo** acesso filtra por ele: `updateMany`/`deleteMany` com `{ id, userId }` devolvem 0 quando o item é de outra pessoa, e o service responde 404. Favoritos e pedidos (#14, #15) seguirão o mesmo padrão. | `services/cart-service.ts`, `repositories/cart-repository.ts`, `repositories/address-repository.ts`, `tests/services/cart-service.test.ts` |
 
 ## Autenticação e segurança
 | # | Resposta curta | Onde mostrar |
