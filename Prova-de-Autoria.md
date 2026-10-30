@@ -25,13 +25,13 @@ Base: https://github.com/leoraye2004/Goncadasvendas/blob/main/
 | --- | --- | --- |
 | 7 | User, Product, ProductImage, CartItem, Favorite, Address, Order, OrderItem. User 1:N com carrinho, favoritos, endereços e pedidos; Order 1:N com OrderItem. | `prisma/schema.prisma`, [Arquitetura](Arquitetura) (ER) |
 | 8 | Só existe a `init`: cria todas as tabelas, enums (`Role`, `OrderStatus`) e as chaves únicas (e-mail, CPF). | `prisma/migrations/*_init/migration.sql` |
-| 9 | **Ainda não implementado** (carrinho, favoritos e pedidos entram nas issues #12 a #17). O padrão será: o `userId` vem da sessão no servidor, nunca do corpo da requisição, e o service filtra por ele. | issues #12, #15, #14 |
+| 9 | O `userId` vem da sessão no servidor (`currentActor`), nunca do corpo da requisição. No carrinho, o `cart-service` passa `actor.id` ao repository e **todo** acesso filtra por ele: `updateMany`/`deleteMany` com `{ id, userId }` devolvem 0 quando o item é de outra pessoa, e o service responde 404. Favoritos e pedidos (#14, #15) seguirão o mesmo padrão. | `services/cart-service.ts`, `repositories/cart-repository.ts`, `tests/services/cart-service.test.ts` |
 
 ## Autenticação e segurança
 | # | Resposta curta | Onde mostrar |
 | --- | --- | --- |
 | 10 | NextAuth com Credentials e **JWT**. `authorize` chama `authService.authenticate`; os callbacks `jwt` e `session` guardam `id` e `role`. Expira em **7 dias** (`maxAge`). | `lib/auth.ts` (~18 a ~50) |
-| 11 | `middleware.ts`: sem login vai para `/login` (RN01); `/admin` exige `role === "ADMIN"` (RN05). Quando o CRUD do admin existir (#10), o service também conferirá o papel (não confiar só no middleware). | `middleware.ts` |
+| 11 | `middleware.ts`: sem login vai para `/login` (RN01); `/admin` exige `role === "ADMIN"` (RN05). O `product-service` também confere o papel `ADMIN` e as rotas `/api/admin/**` exigem sessão (não depende só do middleware). O carrinho, por sua vez, recusa visitante no service (`UNAUTHENTICATED`, RN01). | `middleware.ts`, `services/product-service.ts`, `services/cart-service.ts` |
 | 12 | Senha com **bcrypt custo 10**; nunca se guarda a senha. SQL injection: o Prisma parametriza as consultas. XSS: o React escapa o texto. | `services/auth-service.ts` (~50), `repositories/` |
 
 ## Regras de negócio e fluxo

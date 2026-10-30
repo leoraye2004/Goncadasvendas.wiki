@@ -17,7 +17,7 @@ A imagem do app fica no **GHCR** (não usamos Azure Container Registry).
 
 ## Passo a passo da infraestrutura (Terraform)
 Detalhes em `infra/README.md` no repositório.
-1. `az login` e `az account show` (confirme *Azure for Students*).
+1. `az login --tenant <tenant da Católica>` e `az account show` (confirme *Azure for Students*). Para criar recursos o tenant exige MFA: use o `--claims-challenge` descrito em `infra/README.md`.
 2. A imagem vem do GHCR e é publicada pelo pipeline a cada merge na `main`. O pacote já é público (herda do repositório público).
 3. `./infra/bootstrap-state.ps1` cria a Storage Account onde fica o state do Terraform.
 4. `cd infra` e `terraform init -backend-config=backend.hcl`.

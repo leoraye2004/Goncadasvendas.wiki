@@ -20,6 +20,16 @@ sem instalar nada e sem custo de licença.
 | [Prova de autoria](Prova-de-Autoria) | As 25 perguntas do guia, com resposta curta e o arquivo para mostrar |
 | [Decisões](Decisoes) | ADR-001 PHP→Next.js, ADR-002 Azure Container Apps, ADR-003 imagens no Blob |
 
+## Progresso
+| Caso de uso | Situação |
+| --- | --- |
+| UC01 cadastro, UC02 login | Pronto |
+| UC03 produtos (admin, várias imagens no Blob) | Pronto (#10) |
+| UC04 catálogo com filtro por categoria | Pronto (#11) |
+| UC05 carrinho persistido | Em revisão (#12) |
+| UC06 pedido, UC07 favoritos, UC08 endereços | A fazer (#13, #14, #15) |
+| UC09 usuários, UC10 pedidos (admin) | A fazer (#16, #17) |
+
 ## Links
 - Código: https://github.com/leoraye2004/Goncadasvendas
 - Qualidade (SonarCloud): https://sonarcloud.io/project/overview?id=leoraye2004_Goncadasvendas
