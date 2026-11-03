@@ -30,7 +30,7 @@ sem instalar nada e sem custo de licença.
 | UC08 endereços (com busca de CEP) | Pronto (#13) |
 | UC06 finalizar pedido | Pronto (#14) |
 | UC07 favoritos | Pronto (#15) |
-| UC09 usuários (admin) | Em revisão (#16) |
+| UC09 usuários (admin) | Pronto (#16) |
 | UC10 pedidos (admin) | A fazer (#17) |
 
 ## Links
