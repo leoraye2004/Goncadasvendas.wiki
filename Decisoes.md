@@ -28,3 +28,22 @@
   do blob) e salvar só a URL em `ProductImage.url`. Nunca base64 no banco.
 - **Consequências:** o banco fica leve e o navegador baixa as imagens direto do Blob. O upload exige a
   connection string da Storage Account, guardada como segredo.
+
+## ADR-004 — Sessão revalidada no banco a cada requisição
+- **Status:** aceita (#16).
+- **Contexto:** o login é um token JWT de 7 dias que, sozinho, não sabe se o usuário foi excluído (RN04) ou
+  rebaixado. Sem checar, um admin rebaixado continuaria administrando (RN05) até o token expirar.
+- **Decisão:** o callback `jwt` (`lib/auth.ts`) chama `authService.sessionUser(id)` em toda requisição com
+  sessão. O papel vale o do banco; usuário excluído fica com `id` vazio e `currentActor` trata como sem login.
+- **Consequências:** uma consulta por chave primária por requisição. O middleware só lê o cookie, então quem
+  foi promovido só ganha o `/admin` ao entrar de novo; rebaixar e excluir valem na hora.
+
+## ADR-005 — Transições de status do pedido
+- **Status:** aceita (#17).
+- **Contexto:** a RFC lista os status (Pendente, Confirmado, Enviado, Entregue, Cancelado), mas não diz quais
+  mudanças são permitidas.
+- **Decisão:** caminho único Pendente → Confirmado → Enviado → Entregue, com cancelamento até o envio;
+  Entregue e Cancelado são finais (`lib/order-status.ts`). A mudança usa `updateMany` com o status de origem
+  na condição, então dois admins não se atropelam.
+- **Consequências:** não dá para "desfazer" um status; um erro do admin exige novo pedido. É o mais simples
+  que atende o fluxo da loja.
