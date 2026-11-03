@@ -29,7 +29,7 @@ sem instalar nada e sem custo de licença.
 | UC05 carrinho persistido | Pronto (#12) |
 | UC08 endereços (com busca de CEP) | Pronto (#13) |
 | UC06 finalizar pedido | Pronto (#14) |
-| UC07 favoritos | Em revisão (#15) |
+| UC07 favoritos | Pronto (#15) |
 | UC09 usuários, UC10 pedidos (admin) | A fazer (#16, #17) |
 
 ## Links
