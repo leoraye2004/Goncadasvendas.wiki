@@ -31,7 +31,7 @@ sem instalar nada e sem custo de licença.
 | UC06 finalizar pedido | Pronto (#14) |
 | UC07 favoritos | Pronto (#15) |
 | UC09 usuários (admin) | Pronto (#16) |
-| UC10 pedidos (admin) | Em revisão (#17) |
+| UC10 pedidos (admin) | Pronto (#17) |
 
 ## Links
 - Código: https://github.com/leoraye2004/Goncadasvendas
