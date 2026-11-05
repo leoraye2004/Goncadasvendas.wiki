@@ -32,7 +32,7 @@ Base: https://github.com/leoraye2004/Goncadasvendas/blob/main/
 | --- | --- | --- |
 | 10 | NextAuth com Credentials e **JWT**. `authorize` chama `authService.authenticate`; os callbacks `jwt` e `session` guardam `id` e `role`. Expira em **7 dias** (`maxAge`). | `lib/auth.ts` (~18 a ~50) |
 | 11 | `middleware.ts`: sem login vai para `/login` (RN01); `/admin` exige `role === "ADMIN"` (RN05). O `product-service` também confere o papel `ADMIN` e as rotas `/api/admin/**` exigem sessão (não depende só do middleware). O carrinho, por sua vez, recusa visitante no service (`UNAUTHENTICATED`, RN01). | `middleware.ts`, `services/product-service.ts`, `services/cart-service.ts` |
-| 12 | Senha com **bcrypt custo 10**; nunca se guarda a senha. SQL injection: o Prisma parametriza as consultas. XSS: o React escapa o texto. | `services/auth-service.ts` (~50), `repositories/` |
+| 12 | Senha com **bcrypt custo 10**; nunca se guarda a senha. Na troca de senha (`profile-service`) a senha atual é conferida com bcrypt antes de gravar o hash da nova. SQL injection: o Prisma parametriza as consultas. XSS: o React escapa o texto. | `services/auth-service.ts` (~50), `services/profile-service.ts`, `repositories/` |
 
 ## Regras de negócio e fluxo
 | # | Resposta curta | Onde mostrar |
