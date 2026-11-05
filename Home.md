@@ -32,7 +32,7 @@ sem instalar nada e sem custo de licença.
 | UC07 favoritos | Pronto (#15) |
 | UC09 usuários (admin) | Pronto (#16) |
 | UC10 pedidos (admin) | Pronto (#17) |
-| RF10 perfil e troca de senha | Em revisão (#18) |
+| RF10 perfil e troca de senha | Pronto (#18) |
 
 ## Links
 - Código: https://github.com/leoraye2004/Goncadasvendas
