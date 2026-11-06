@@ -47,3 +47,15 @@
   na condição, então dois admins não se atropelam.
 - **Consequências:** não dá para "desfazer" um status; um erro do admin exige novo pedido. É o mais simples
   que atende o fluxo da loja.
+
+## ADR-006 — Avisos (toasts) no layout, sem tela de carregamento global
+- **Status:** aceita (#21).
+- **Contexto:** a issue pede loading e aviso de sucesso/erro nas ações principais. Antes, três botões usavam o
+  `alert()` do navegador, que trava a tela e não combina com o resto.
+- **Decisão:** um `ToastProvider` simples (`components/ToastProvider.tsx`) no layout raiz; cada componente chama
+  `useToast().success/error`. Como o provider fica no layout, o aviso continua na tela mesmo quando a ação troca
+  de página (ex.: confirmar pedido). Fora do provider o hook não faz nada, então os componentes seguem funcionando
+  em testes. O erro continua também no texto do formulário (acessibilidade).
+- **Alternativa recusada:** `app/loading.tsx` global. Em teste manual ele atrasou a hidratação das páginas (os
+  botões do carrinho ficaram sem resposta), então o "carregando" fica nos próprios botões ("Salvando...").
+- **Consequências:** nenhuma biblioteca nova; o aviso some sozinho (4 s sucesso, 6 s erro) e tem botão de fechar.

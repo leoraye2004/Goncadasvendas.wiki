@@ -34,3 +34,9 @@ npm run test:frontend    # components/ (jsdom)              -> coverage/frontend
 ## CI
 `.github/workflows/ci-cd.yml` roda lint, testes e scan em todo PR e push na `main`.
 Se o `SONAR_TOKEN` não estiver configurado, o passo do Sonar avisa em amarelo em vez de falhar.
+
+## Feedbacks de UX (#21)
+- `tests/components/toast.test.tsx`: o provider (aparece, some sozinho, fechar, erro com `role="alert"`).
+- `tests/components/toast-actions.test.tsx` e `toast-forms.test.tsx`: cada ação (carrinho, checkout, favoritos,
+  endereços, conta, login/cadastro, admin) chama o aviso certo no sucesso e no erro.
+- `tests/components/error-page.test.tsx`: a tela "Algo deu errado" não mostra detalhe técnico e tenta de novo.

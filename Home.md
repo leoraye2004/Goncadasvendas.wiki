@@ -33,6 +33,7 @@ sem instalar nada e sem custo de licença.
 | UC09 usuários (admin) | Pronto (#16) |
 | UC10 pedidos (admin) | Pronto (#17) |
 | RF10 perfil e troca de senha | Pronto (#18) |
+| Feedbacks de UX (avisos, estados vazios, tela de erro) | Pronto (#21, PR #51) |
 
 ## Links
 - Código: https://github.com/leoraye2004/Goncadasvendas
