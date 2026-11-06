@@ -50,8 +50,8 @@ Base: https://github.com/leoraye2004/Goncadasvendas/blob/main/
 ## Testes e qualidade
 | # | Resposta curta | Onde mostrar |
 | --- | --- | --- |
-| 18 | `npm test` roda backend (services, repositories, lib; mínimo 75%) e frontend (components; mínimo 25%). Relatório em `coverage/*/lcov.info`, e o Sonar mostra a cobertura. | `vitest.*.config.ts`, `tests/` |
-| 19 | Exemplo: mudar o mínimo da senha em `lib/validation/user.ts` (8 para 6) e rodar `npm run test:backend`; o teste de senha curta falha. **Ensaiar.** | `tests/lib/validation/`, `tests/services/auth-service.test.ts` |
+| 18 | `npm test` roda backend (services, repositories, lib; mínimo 75%) e frontend (components; mínimo 25%). Relatório: `coverage/backend/lcov-report/index.html` (abrir no navegador) e `coverage/*/lcov.info`, que o Sonar lê. | `vitest.*.config.ts`, `tests/` |
+| 19 | Exemplo (ensaiado): em `lib/validation/user.ts` (~36) trocar `.min(8` por `.min(10` e rodar `npm run test:backend`; **9 testes falham** (a senha válida dos testes tem 9 caracteres) em `auth-service.test.ts` e `validation/user.test.ts`. Voltar com `git checkout lib/validation/user.ts`. **Cuidado:** com `.min(6` nada falha, porque o teste de senha curta usa `"curta"` (5 letras): é uma brecha de borda, e dá para dizer isso ao professor. | `tests/lib/validation/`, `tests/services/auth-service.test.ts` |
 
 ## CI/CD e deploy
 | # | Resposta curta | Onde mostrar |
@@ -77,3 +77,74 @@ Base: https://github.com/leoraye2004/Goncadasvendas/blob/main/
 - [ ] Ensaiar #19 e #25.
 - [ ] Saber explicar cada dependência do `package.json`.
 - [ ] Saber explicar o trecho gerado com IA tão bem quanto o que escrevi.
+
+---
+
+# Checklist antes da prova — como cumprir cada item
+
+## 1. Responder navegando no meu próprio código (sem busca global da IDE)
+Decore o **mapa**, não os arquivos. Pergunta de regra → `services/`; de banco → `repositories/` e
+`prisma/schema.prisma`; de validação → `lib/validation/`; de tela → `components/` e `app/`; de rota → `app/api/`.
+
+| Se perguntarem sobre… | Abra… |
+| --- | --- |
+| Login, sessão, papel | `lib/auth.ts`, `services/auth-service.ts`, `middleware.ts` |
+| Cadastro, CPF, e-mail único (RN06) | `lib/validation/user.ts`, `services/auth-service.ts` |
+| Carrinho (RN01, RN02) | `services/cart-service.ts`, `repositories/cart-repository.ts` |
+| Preço congelado, pedido | `services/order-service.ts` (campo `OrderItem.unitPrice`) |
+| Produto só com preço > 0 (RN03) | `services/catalog-service.ts`, `repositories/product-repository.ts` |
+| Excluir usuário sem apagar pedidos (RN04) | `services/user-service.ts`, `repositories/user-repository.ts` (`softDelete`) |
+| Só ADMIN em `/admin` (RN05) | `middleware.ts` e o `Actor` nos services admin |
+| Imagens | `services/product-service.ts`, `lib/blob-storage.ts` |
+| Deploy e CI | `.github/workflows/ci-cd.yml`, `Dockerfile`, `infra/` |
+
+Treino: peça a alguém (ou a si mesmo) uma pergunta aleatória das 25 e abra o arquivo em menos de 20 segundos.
+
+## 2. O projeto roda na minha máquina e sei explicar cada passo
+1. `git clone` e `npm install` (instala as dependências do `package.json`).
+2. `docker run … postgres:16` (banco local; sem ele o Prisma não conecta).
+3. `.env` copiado de `.env.example` (`DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`).
+4. `npx prisma migrate deploy` cria as tabelas a partir de `prisma/migrations/`.
+5. `npm run seed` cria admin, cliente e produtos (senhas via `SEED_*`).
+6. `npm run dev` sobe em http://localhost:3000.
+Ensaie do zero uma vez, cronometrando.
+
+## 3. Cada dependência relevante e por que está ali
+**Produção:** `next` (framework: páginas, rotas `/api`, build `standalone`) · `react` e `react-dom` (interface) ·
+`next-auth` (login por credenciais, sessão JWT) · `bcryptjs` (hash de senha; versão em JavaScript puro, sem
+compilar código nativo) · `@prisma/client` (acesso ao banco, gerado do schema) · `zod` (validação de entrada no
+servidor) · `@azure/storage-blob` (upload de imagens no Azure Blob) · `@azure/monitor-opentelemetry`
+(Application Insights; carregado fora do bundle em `next.config.ts`).
+
+**Desenvolvimento:** `prisma` (CLI: migrations e `generate`) · `typescript` e `@types/*` (tipos) · `tailwindcss` e
+`@tailwindcss/postcss` (estilos) · `eslint` e `eslint-config-next` (lint) · `vitest` e `@vitest/coverage-v8`
+(testes e cobertura) · `vitest-mock-extended` (mocks tipados de repositories e Prisma) ·
+`@testing-library/react`, `@testing-library/dom` e `jsdom` (testar componentes num "navegador de mentira") ·
+`tsx` (roda o `prisma/seed.ts` em TypeScript).
+
+## 4. Trecho gerado com apoio de IA: explicar tão bem quanto o que escrevi
+Este projeto foi feito com apoio de IA, então o professor vai perguntar. Regra: **não mostre nada que você não
+consiga explicar linha a linha.** Estude estes arquivos (são os que mais rendem pergunta), lendo cada função e
+respondendo "o que entra, o que sai, o que acontece se der erro":
+`services/auth-service.ts`, `lib/auth.ts`, `middleware.ts`, `services/cart-service.ts`,
+`services/order-service.ts` (transação e preço congelado) e `lib/validation/user.ts`.
+Se não souber algo, diga "aqui eu usei apoio de IA e entendi assim…" e explique com as suas palavras. É melhor
+do que inventar.
+
+## 5. Pequena alteração ao vivo e rodar os testes
+Ensaiados:
+- **Mudar uma regra:** `lib/validation/user.ts` `.min(8` → `.min(10`, `npm run test:backend`, ver 9 falhas,
+  explicar por quê, `git checkout lib/validation/user.ts`, rodar de novo e ver passar (ver #19).
+- **Novo campo (#25):** `prisma/schema.prisma` → `npx prisma migrate dev --name phone` →
+  `lib/validation/user.ts` → `repositories/user-repository.ts` → `services/auth-service.ts` →
+  `components/CadastroForm.tsx` → teste. Ensaie com cronômetro e saiba voltar (`git checkout`).
+- **TDD ao vivo:** escreva primeiro um teste que falha (ex.: senha de 7 caracteres deve ser rejeitada), veja
+  vermelho, depois corrija e veja verde.
+
+## 6. Cobertura (≥ 75% backend, ≥ 25% frontend) e sei gerar o relatório
+```
+npm run test:backend      # backend: hoje ~99,8%
+npm run test:frontend     # frontend: hoje ~98%
+```
+Abra `coverage/backend/lcov-report/index.html` no navegador. O Sonar lê `coverage/*/lcov.info`. As metas e o
+`thresholds` estão em `vitest.backend.config.ts` e `vitest.frontend.config.ts`; o CI reprova se ficar abaixo.
