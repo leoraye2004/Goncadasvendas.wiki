@@ -91,7 +91,7 @@ Decore o **mapa**, não os arquivos. Pergunta de regra → `services/`; de banco
 | Login, sessão, papel | `lib/auth.ts`, `services/auth-service.ts`, `middleware.ts` |
 | Cadastro, CPF, e-mail único (RN06) | `lib/validation/user.ts`, `services/auth-service.ts` |
 | Carrinho (RN01, RN02) | `services/cart-service.ts`, `repositories/cart-repository.ts` |
-| Preço congelado, pedido | `services/order-service.ts` (campo `OrderItem.unitPrice`) |
+| Preço congelado, pedido | `services/order-service.ts` (copia o preço para `unitPrice`), `repositories/order-repository.ts` (`$transaction`) |
 | Produto só com preço > 0 (RN03) | `services/catalog-service.ts`, `repositories/product-repository.ts` |
 | Excluir usuário sem apagar pedidos (RN04) | `services/user-service.ts`, `repositories/user-repository.ts` (`softDelete`) |
 | Só ADMIN em `/admin` (RN05) | `middleware.ts` e o `Actor` nos services admin |
@@ -127,7 +127,7 @@ Este projeto foi feito com apoio de IA, então o professor vai perguntar. Regra:
 consiga explicar linha a linha.** Estude estes arquivos (são os que mais rendem pergunta), lendo cada função e
 respondendo "o que entra, o que sai, o que acontece se der erro":
 `services/auth-service.ts`, `lib/auth.ts`, `middleware.ts`, `services/cart-service.ts`,
-`services/order-service.ts` (transação e preço congelado) e `lib/validation/user.ts`.
+`services/order-service.ts` e `repositories/order-repository.ts` (preço congelado e transação) e `lib/validation/user.ts`.
 Se não souber algo, diga "aqui eu usei apoio de IA e entendi assim…" e explique com as suas palavras. É melhor
 do que inventar.
 
